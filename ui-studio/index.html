@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ui Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h2>Assets</h2>
+        <div class="sidebar-section">
+          <h3>Canvas Preset</h3>
+          <div class="preset-buttons">
+            <button
+              id="presetHandheld"
+              class="preset-button active"
+              type="button"
+              data-preset="handheld"
+            >
+              Handheld
+            </button>
+            <button
+              id="presetVehicle"
+              class="preset-button"
+              type="button"
+              data-preset="vehicle"
+            >
+              Vehicle
+            </button>
+          </div>
+        </div>
+        <p>Drag one PNG from your desktop onto the canvas.</p>
+      </aside>
+
+      <main class="workspace">
+        <div class="workspace-header">
+          <h1>Ui Studio</h1>
+          <p>Starter layout for Tommy Radio</p>
+        </div>
+
+        <section class="canvas-stage">
+          <div class="canvas-frame">
+            <div
+              id="canvasArea"
+              class="canvas-area"
+              data-preset="handheld"
+              aria-label="Canvas area"
+            >
+              <div id="layerSurface" class="layer-surface"></div>
+              <div id="canvasPlaceholder" class="canvas-placeholder">
+                Drop one PNG image here
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="sidebar">
+        <h2>Layers</h2>
+        <div id="layerDetails" class="layer-details">
+          No layer selected
+        </div>
+        <ul id="layersList" class="layers-list">
+          <li>No layers yet</li>
+        </ul>
+      </aside>
+    </div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "ui-studio",
+  "version": "1.0.0",
+  "description": "Beginner-friendly Electron starter for Ui Studio.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "electron",
+    "desktop",
+    "ui-studio"
+  ],
+  "author": "TimmyG Studios",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^38.0.0"
+  }
+}

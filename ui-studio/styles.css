@@ -1,0 +1,227 @@
+:root {
+  color-scheme: dark;
+  --bg: #101010;
+  --panel: #1b1b1b;
+  --panel-border: #2d2d2d;
+  --canvas-bg: #ffffff;
+  --text: #f5f5f5;
+  --muted: #b0b0b0;
+  --accent: #00b894;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top, #222 0%, transparent 30%),
+    linear-gradient(180deg, #121212 0%, #090909 100%);
+  color: var(--text);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 240px 1fr 240px;
+  min-height: 100vh;
+}
+
+.sidebar {
+  padding: 24px;
+  background: rgba(27, 27, 27, 0.92);
+  border-right: 1px solid var(--panel-border);
+}
+
+.sidebar:last-child {
+  border-right: none;
+  border-left: 1px solid var(--panel-border);
+}
+
+.sidebar h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+}
+
+.sidebar p,
+.layers-list {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.sidebar-section {
+  margin-bottom: 18px;
+}
+
+.sidebar-section h3 {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.preset-buttons {
+  display: grid;
+  gap: 8px;
+}
+
+.preset-button {
+  padding: 10px 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: #242424;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.preset-button:hover,
+.preset-button.active {
+  border-color: var(--accent);
+  background: rgba(0, 184, 148, 0.14);
+}
+
+.layers-list {
+  padding-left: 18px;
+}
+
+.layer-details {
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.workspace {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.workspace-header h1 {
+  margin: 0;
+  font-size: 1.9rem;
+}
+
+.workspace-header p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.canvas-stage {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.canvas-frame {
+  padding: 32px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.canvas-area {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    linear-gradient(45deg, #f3f3f3 25%, #ffffff 25%, #ffffff 50%, #f3f3f3 50%, #f3f3f3 75%, #ffffff 75%, #ffffff 100%);
+  background-size: 24px 24px;
+  border: 2px dashed #c9c9c9;
+  border-radius: 18px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.canvas-area[data-preset="vehicle"] {
+  width: 960px;
+  height: 420px;
+}
+
+.canvas-area.drag-over {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(0, 184, 148, 0.15);
+  transform: scale(1.01);
+}
+
+.layer-surface {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas-placeholder {
+  position: relative;
+  z-index: 0;
+  padding: 18px 22px;
+  border-radius: 999px;
+  background: rgba(16, 16, 16, 0.72);
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.hidden {
+  display: none;
+}
+
+.canvas-layer {
+  position: absolute;
+  border: 2px solid transparent;
+  cursor: move;
+  user-select: none;
+}
+
+.canvas-layer.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(0, 184, 148, 0.2);
+}
+
+.canvas-layer img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.resize-handle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  right: -7px;
+  bottom: -7px;
+  border-radius: 4px;
+  background: var(--accent);
+  border: 2px solid #ffffff;
+  cursor: nwse-resize;
+}
+
+@media (max-width: 1300px) {
+  .app-shell {
+    grid-template-columns: 200px 1fr 200px;
+  }
+
+  .canvas-area[data-preset="handheld"] {
+    width: 640px;
+    height: 480px;
+  }
+
+  .canvas-area[data-preset="vehicle"] {
+    width: 720px;
+    height: 320px;
+  }
+}
