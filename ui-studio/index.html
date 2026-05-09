@@ -8,8 +8,11 @@
   </head>
   <body>
     <div class="app-shell">
-      <aside class="sidebar">
-        <h2>Assets</h2>
+      <aside class="sidebar mock-sidebar">
+        <div class="sidebar-header-block">
+          <h2>Mock State</h2>
+          <p>Preview radio behavior while you build.</p>
+        </div>
         <div class="sidebar-section">
           <h3>Canvas Preset</h3>
           <div class="preset-buttons">
@@ -29,42 +32,134 @@
             >
               Vehicle
             </button>
+            <button id="presetTels" class="preset-button" type="button" data-preset="tels">
+              tELS
+            </button>
           </div>
         </div>
-        <p>Drag one PNG from your desktop onto the canvas.</p>
+        <div id="mockStatePanel" class="sidebar-panel mock-sidebar-panel">
+          <div id="mockStateControls" class="mock-state-controls"></div>
+        </div>
+        <input
+          id="imageImportInput"
+          class="hidden-file-input"
+          type="file"
+          accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml"
+          multiple
+        />
+        <input
+          id="fontImportInput"
+          class="hidden-file-input"
+          type="file"
+          accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2"
+          multiple
+        />
       </aside>
 
       <main class="workspace">
         <div class="workspace-header">
-          <h1>Ui Studio</h1>
-          <p>Starter layout for Tommy Radio</p>
+          <div>
+            <h1>Ui Studio</h1>
+            <p id="projectStatus">Starter layout for Tommy Radio</p>
+          </div>
+          <div class="workspace-actions">
+            <div class="canvas-controls">
+              <span class="canvas-controls-label">Canvas</span>
+              <label class="canvas-control">
+                <span>W</span>
+                <button id="canvasWidthDownButton" class="panel-button zoom-button" type="button">-</button>
+                <input id="canvasWidthInput" class="canvas-size-input" type="number" min="120" max="2000" step="1" value="600" />
+                <button id="canvasWidthUpButton" class="panel-button zoom-button" type="button">+</button>
+              </label>
+              <label class="canvas-control">
+                <span>H</span>
+                <button id="canvasHeightDownButton" class="panel-button zoom-button" type="button">-</button>
+                <input id="canvasHeightInput" class="canvas-size-input" type="number" min="120" max="2000" step="1" value="960" />
+                <button id="canvasHeightUpButton" class="panel-button zoom-button" type="button">+</button>
+              </label>
+            </div>
+            <div class="project-controls">
+              <button id="saveProjectButton" class="panel-button" type="button">
+                Save Project
+              </button>
+              <button id="loadProjectButton" class="panel-button" type="button">
+                Load Project
+              </button>
+            </div>
+            <div class="zoom-controls">
+              <button id="zoomOutButton" class="panel-button zoom-button" type="button">
+                -
+              </button>
+              <button id="zoomFitButton" class="panel-button zoom-button" type="button">
+                Fit
+              </button>
+              <button id="zoomInButton" class="panel-button zoom-button" type="button">
+                +
+              </button>
+              <span id="zoomLabel" class="zoom-label">100%</span>
+            </div>
+          </div>
         </div>
 
         <section class="canvas-stage">
           <div class="canvas-frame">
-            <div
-              id="canvasArea"
-              class="canvas-area"
-              data-preset="handheld"
-              aria-label="Canvas area"
-            >
-              <div id="layerSurface" class="layer-surface"></div>
-              <div id="canvasPlaceholder" class="canvas-placeholder">
-                Drop one PNG image here
+            <div id="canvasViewport" class="canvas-viewport">
+              <div
+                id="canvasArea"
+                class="canvas-area"
+                data-preset="handheld"
+                aria-label="Canvas area"
+              >
+                <div id="layerSurface" class="layer-surface"></div>
+                <div id="canvasPlaceholder" class="canvas-placeholder">
+                  Drop one PNG image here
+                </div>
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      <aside class="sidebar">
-        <h2>Layers</h2>
-        <div id="layerDetails" class="layer-details">
-          No layer selected
+      <aside class="sidebar layers-sidebar">
+        <div id="layersPanel" class="sidebar-panel">
+          <div class="section-heading">
+            <h2>Layers</h2>
+            <div class="sidebar-actions">
+              <div class="menu-anchor">
+                <button id="toggleAddMenuButton" class="panel-button sidebar-action-button" type="button">
+                  + Add
+                </button>
+                <div id="addMenuDropdown" class="floating-menu" aria-hidden="true">
+                  <button id="addBackgroundMenuButton" class="floating-menu-item" type="button">
+                    Import Background
+                  </button>
+                  <button id="addIconMenuButton" class="floating-menu-item" type="button">
+                    Import Icons
+                  </button>
+                  <button id="addTextButton" class="floating-menu-item" type="button">
+                    Text
+                  </button>
+                  <button id="addLedButton" class="floating-menu-item" type="button">
+                    LED
+                  </button>
+                  <button id="addButtonLayerButton" class="floating-menu-item" type="button">
+                    Button
+                  </button>
+                  <button id="importFontsButton" class="floating-menu-item" type="button">
+                    Import Font
+                  </button>
+                </div>
+              </div>
+              <button id="toggleLayerDetailsButton" class="panel-button compact-button" type="button">
+                Details
+              </button>
+            </div>
+          </div>
+          <div id="layerDetails" class="layer-details hidden">No layer selected</div>
+          <ul id="layersList" class="layers-list">
+            <li>No layers yet</li>
+          </ul>
         </div>
-        <ul id="layersList" class="layers-list">
-          <li>No layers yet</li>
-        </ul>
       </aside>
     </div>
 
